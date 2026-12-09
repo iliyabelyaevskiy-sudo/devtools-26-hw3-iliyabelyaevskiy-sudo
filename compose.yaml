@@ -25,6 +25,7 @@ services:
     depends_on:
       api:
         condition: service_healthy
+        restart: true
     restart: "no"
     healthcheck:
       test: ["CMD", "wget", "-q", "-T", "2", "-O", "/dev/null", "http://127.0.0.1/health"]
